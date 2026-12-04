@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Editar Agendamento - Oficina Mecânica</title>
+</head>
+<body class="pagina-interna">
+    <%- include('../partials/topo', { paginaAtiva: 'agendamentos' }) %>
+    <%- include('../partials/rodape') %>
+
+    <main class="container">
+        <div class="cabecalho-lista">
+            <h2>Editar Agendamento</h2>
+            <a href="/agendamento/lista" class="btn-limpar">Voltar</a>
+        </div>
+
+        <div class="form-card">
+            <form action="/agendamento/editar" method="POST">
+                <input type="hidden" name="id" value="<%= dado.id_agendamento %>">
+
+                <label for="id_veiculo">Veículo (Placa - Modelo / Proprietário)</label>
+                <select name="id_veiculo" id="id_veiculo" required>
+                    <option value="">Selecione um veículo...</option>
+                    <% for (let v of veiculos) { %>
+                        <option value="<%= v.id_veiculo %>" <%= v.id_veiculo == dado.id_veiculo ? 'selected' : '' %>>
+                            <%= v.placa %> - <%= v.modelo %> (<%= v.nome_cliente %>)
+                        </option>
+                    <% } %>
+                </select>
+
+                <%
+                    const dt = new Date(dado.data_agendamento);
+                    dt.setMinutes(dt.getMinutes() - dt.getTimezoneOffset());
+                    const dataFormatada = dt.toISOString().slice(0, 16);
+                %>
+                <label for="data_agendamento">Data e Hora</label>
+                <input type="datetime-local" name="data_agendamento" id="data_agendamento" required value="<%= dataFormatada %>">
+
+                <label for="servico">Serviço</label>
+                <input type="text" name="servico" id="servico" required value="<%= dado.servico %>">
+
+                <button type="submit">Salvar Alterações</button>
+            </form>
+        </div>
+    </main>
+
+    <%- include('../partials/rodape') %>
+</body>
+</html>

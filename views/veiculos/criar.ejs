@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Novo Veículo - Oficina Mecânica</title>
+</head>
+<body class="pagina-interna">
+    <%- include('../partials/topo', { paginaAtiva: 'veiculos' }) %>
+
+    <main class="container">
+        <div class="cabecalho-lista">
+            <h2>Cadastrar Novo Veículo</h2>
+            <a href="/veiculos/lista" class="btn-voltar">Voltar à Lista</a>
+        </div>
+        <div class="form-card">
+            <form action="/veiculos/criar" method="POST">
+                <label for="id_cliente">Cliente (Proprietário):</label>
+                <select id="id_cliente" name="id_cliente" required>
+                    <option value="">Selecione um cliente...</option>
+                    <% for (let cliente of clientes) { %>
+                        <option value="<%= cliente.id_cliente %>"><%= cliente.nome %></option>
+                    <% } %>
+                </select>
+
+                <label for="placa">Placa do Veículo:</label>
+                <input type="text" id="placa" name="placa" required placeholder="Digite a placa completa do veículo">
+
+                <label for="marca">Marca:</label>
+                <input type="text" id="marca" name="marca" required placeholder="Digite a marca do veículo">
+
+                <label for="modelo">Modelo:</label>
+                <input type="text" id="modelo" name="modelo" required placeholder="Digite o modelo do veículo">
+
+                <label for="ano">Ano:</label>
+                <input type="text" id="ano" name="ano" required placeholder="Digite o ano do veículo">
+
+                <button type="submit" class="btn-salvar">Salvar</button>
+            </form>
+        </div>
+    </main>
+
+    <%- include('../partials/rodape') %>
+</body>
+</html>
